@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Sistema de Atendimento</title>
+
+    <link
+        rel="stylesheet"
+        href="style.css"
+    >
+
+</head>
+
+<body>
+
+    <header class="header">
+
+        <h1>Sistema de Atendimento</h1>
+
+        <p>
+            Registro e gerenciamento de chamados
+        </p>
+
+    </header>
+
+
+    <main class="container">
+
+        <!-- NOVO CHAMADO -->
+
+        <div class="card">
+
+            <h2>Novo chamado</h2>
+
+            <form id="ticketForm">
+
+
+                <div class="form-group">
+
+                    <label for="cliente">
+                        Cliente
+                    </label>
+
+                    <input
+                        type="text"
+                        id="cliente"
+                        placeholder="Nome do cliente"
+                        required
+                    >
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="problema">
+                        Descrição do problema
+                    </label>
+
+                    <textarea
+                        id="problema"
+                        placeholder="Descreva o problema..."
+                        required
+                    ></textarea>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="categoria">
+                        Categoria
+                    </label>
+
+                    <select
+                        id="categoria"
+                        required
+                    >
+
+                        <option value="">
+                            Selecione uma categoria
+                        </option>
+
+                        <option value="energia">
+                            Energia
+                        </option>
+
+                        <option value="risco">
+                            Risco
+                        </option>
+
+                        <option value="faturamento">
+                            Faturamento
+                        </option>
+
+                        <option value="cadastro">
+                            Cadastro
+                        </option>
+
+                        <option value="outro">
+                            Outro
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="form-group">
+
+                    <label for="subcategoria">
+                        Subcategoria
+                    </label>
+
+                    <select
+                        id="subcategoria"
+                        required
+                    >
+
+                        <option value="">
+                            Selecione primeiro uma categoria
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div class="info">
+
+                    As opções de subcategoria são
+                    determinadas de acordo com a
+                    categoria selecionada.
+
+                </div>
+
+
+                <button type="submit">
+                    Criar chamado
+                </button>
+
+
+            </form>
+
+
+            <div id="resultado"></div>
+
+        </div>
+
+
+        <!-- CONSULTAR CHAMADO -->
+
+        <div class="card">
+
+            <h2>Consultar chamado</h2>
+
+            <p>
+                Digite o protocolo para consultar
+                um chamado existente.
+            </p>
+
+
+            <div class="form-group">
+
+                <label for="protocoloBusca">
+                    Protocolo
+                </label>
+
+                <input
+                    type="number"
+                    id="protocoloBusca"
+                    placeholder="Ex: 6"
+                    min="1"
+                >
+
+            </div>
+
+
+            <button
+                type="button"
+                id="buscarTicket"
+            >
+                Buscar chamado
+            </button>
+
+
+            <div id="resultadoBusca"></div>
+
+        </div>
+
+    </main>
+
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
